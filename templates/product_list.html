@@ -1,0 +1,30 @@
+{% extends 'components/base.html' %}
+{% block title %}Product List{% endblock %}
+
+{% block body %}
+<div style="margin-top: 5.5rem;" class="contanier ">
+    <table class="table mt-9 ">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Name</th>
+                <th scope="col">Regular Price</th>
+                <th scope="col">Sale Pirce</th>
+                <th scope="col">Category</th>
+            </tr>
+        </thead>
+        <tbody>
+          {% for product in products %}
+        <tr>
+          <th scope="row">{{forloop.counter}}</th>
+          <td>{{product.name}}</td>
+          <td>{{product.regular_price}}</td>
+          <td>{{product.sale_price}}</td>
+          <td>{{product.category.name}}</td>
+          
+         </tr> 
+         {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

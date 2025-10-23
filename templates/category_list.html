@@ -1,0 +1,36 @@
+{% extends 'components/base.html' %}
+{% block title %}Category List{% endblock %}
+
+{% block body %}
+
+<div style="margin-top: 5.5rem;" class="contanier ">
+    <table a class="table mt-9 ">
+        <thead>
+            <tr style="margin-left: 5rem;">
+                <th scope="col">ID</th>
+                <th scope="col">Name</th>
+                <th scope="col">Description</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for category in category %}
+            <tr>
+                <th scope="row">{{forloop.counter}}</th>
+                <td>{{category.name}}</td>
+                <td>{{category.description}}</td>
+                <td> <a href="/main/category/update/{{category.id}}/" style="background-color: green;">Update</a>
+                    <a href="/main/category/delete/{{category.id}}" style="background-color: red;">Delete</a>
+                </td>
+
+
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+
+{% endblock %}

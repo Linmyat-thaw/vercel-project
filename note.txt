@@ -1,0 +1,81 @@
+1. python -m django startprojecet minipj (cd miniapp)
+2. python manage.py migrate
+3. python manage.py runserver
+4. python manage.py startapp miniapp {setting htal declare lote dl}
+5. templates folder create(setting htal declare lote dl )
+
+
+
+python -m django startprojecet blog
+cd blog 
+code .
+terminal open (ctrl + `)
+python manage.py migrate
+python manage.py runserver
+(done pyan paw lr yin sat lote)
+
+crtrl + C 
+
+python manage.py startapp myblog
+setting.py htal mr
+INSTALL_APPS = [
+    'myblog'
+]
+ app name ko declare lote 
+
+mkdir templates
+setting.py htal mr (
+    import os 
+    "DIRS: [os.path.join(BASE_DIR, 'templates'
+)])
+
+mkdir media
+setting.py htal  mr (
+    MEDIA_URL = 'media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+
+urls.py htal mr (
+    []
+)1.import thwin 
+    from django.conf import settings
+    from django.conf.urls.static import static
+)
+
+    2.path htae[
+    ]+static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+
+python manage.py createsuperuser
+    username : admin
+    email : admin@gmail.com
+    password : superuser
+    confirm password : superuser
+
+templates folder htal mr => index.html
+views => (
+    def Index(request):
+    return render(request,'index.html')
+)
+
+urls => {
+    from myblog import views
+
+    path('',views.Index),
+}
+
+
+MVT(models.views.templates)
+views <= urls => templates
+
+models ta khar pyin thae tine ( python manage.py makemigrations , python manage.py migrate)
+(No change detected) pyit nay yin (python manage.py migrate) nout some mr (app name ) ko htae 
+app name htae lal ( No change detected ) pal so yin skip lite 
+
+admin.py
+models htal mr yay tr ko admin panal ka nay myin chin yin admin.py htal mhr htae 
+exmaple (
+    from appname.models import *
+    
+    admin.site.register(ModelName)
+)
